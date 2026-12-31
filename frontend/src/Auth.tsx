@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Eye, EyeOff } from "lucide-react";
+import { useBackendReady } from "./api/readiness";
 import { authenticate } from "./api/client";
 import Art from "./components/Art";
 import { useForm } from "react-hook-form";
@@ -20,6 +21,7 @@ const schema = z.object({
     .refine((v) => !!v.trim(), "Enter a password"),
 });
 export default function Auth({ signup = false }: { signup?: boolean }) {
+  const { checking, ready } = useBackendReady();
   const [show, toggle] = useState(false);
   const [kind, selectKind] = useState("Student");
   const {
@@ -30,18 +32,30 @@ export default function Auth({ signup = false }: { signup?: boolean }) {
   } = useForm({ resolver: zodResolver(schema) });
   const submit = handleSubmit(async ({ name, email, password }) => {
     try {
+      if (!(await ready())) {
+        setError("root", {
+          message:
+            "The server is still unavailable. Please try again in a minute.",
+        });
+        return;
+      }
       await authenticate(email, password, name);
     } catch (e) {
       const status = isAxiosError(e) ? e.response?.status : 0;
       setError("root", {
         message:
-          status === 409
-            ? "Email already registered. Sign in instead."
-            : status === 401
-              ? "Incorrect email or password."
-              : status === 429
-                ? "Too many attempts. Try again in a minute."
-                : "Unable to connect. Please try again.",
+          (isAxiosError(e) && e.code === "ECONNABORTED") ||
+          status === 504 ||
+          status === 502 ||
+          status === 503
+            ? "The server took too long to respond. Try again in a minute."
+            : status === 409
+              ? "Email already registered. Sign in instead."
+              : status === 401
+                ? "Incorrect email or password."
+                : status === 429
+                  ? "Too many attempts. Try again in a minute."
+                  : "Unable to connect. Please try again.",
       });
     }
   });
@@ -127,17 +141,26 @@ export default function Auth({ signup = false }: { signup?: boolean }) {
                 {errors.password?.message}
               </em>
             </div>
+            {!signup && <Link to="/forgot-password">Forgot password?</Link>}
             {signup && <p className="text-sm">Use at least 8 characters.</p>}
+            {checking && (
+              <p role="status">
+                The server may take up to two minutes to start. Keep this page
+                open.
+              </p>
+            )}
             <em role="alert">{errors.root?.message}</em>
             <button
               className="primary w-full justify-center"
               disabled={isSubmitting}
             >
-              {isSubmitting
-                ? "Please wait..."
-                : signup
-                  ? "Create account"
-                  : "Sign in"}{" "}
+              {checking
+                ? "Waiting for server..."
+                : isSubmitting
+                  ? "Please wait..."
+                  : signup
+                    ? "Create account"
+                    : "Sign in"}{" "}
               <ArrowRight />
             </button>
             <p>

@@ -7,4 +7,5 @@ public interface AuthService {
     TokenResponse login(LoginRequest request);
     TokenResponse refresh(RefreshRequest request);
     UserResponse me(long id);
+    UserResponse sessionUser(long id,Number version);
 }

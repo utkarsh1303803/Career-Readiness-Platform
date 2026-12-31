@@ -45,13 +45,13 @@ public class SecurityConfig {
                 .requestMatchers("/api/v1/ai/**").denyAll()
                 .requestMatchers(HttpMethod.GET, "/actuator/health","/swagger-ui.html","/swagger-ui/**","/v3/api-docs","/v3/api-docs/**").permitAll()
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/register", "/api/v1/auth/login",
-                    "/api/v1/auth/refresh").permitAll()
+                    "/api/v1/auth/refresh","/api/v1/auth/forgot-password","/api/v1/auth/reset-password").permitAll()
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                 .anyRequest().authenticated())
             .oauth2ResourceServer(o -> o.jwt(j -> j.decoder(raw -> {
                 var jwt = tokens.verify(raw, "access");
                 try {
-                    var current = auth.me(Long.parseLong(jwt.getSubject()));
+                    var current = auth.sessionUser(Long.parseLong(jwt.getSubject()),jwt.getClaim("sv"));
                     if (!current.role().name().equals(jwt.getClaimAsString("role")))
                         throw new BadJwtException("Role changed");
                 } catch (ResponseStatusException invalid) {

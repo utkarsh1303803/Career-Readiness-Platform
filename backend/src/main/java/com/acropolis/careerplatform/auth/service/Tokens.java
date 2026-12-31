@@ -26,7 +26,7 @@ public class Tokens {
     public String issue(Account account, String purpose, Instant expiry) {
         var claims = JwtClaimsSet.builder().subject(account.getId().toString())
             .id(UUID.randomUUID().toString()).issuedAt(Instant.now()).expiresAt(expiry)
-            .claim("role", account.role.name()).claim("purpose", purpose).build();
+            .claim("sv",account.sessionVersion).claim("role", account.role.name()).claim("purpose", purpose).build();
         var header = JwsHeader.with(MacAlgorithm.HS256).build();
         return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }

@@ -19,7 +19,7 @@ export const session = create<{ user: User | null }>(() => ({ user: null }));
 export const cache = new QueryClient({
   defaultOptions: { queries: { retry: false } },
 });
-const raw = axios.create({ baseURL: "/api/v1", timeout: 12000 });
+const raw = axios.create({ baseURL: "/api/v1", timeout: 30000 });
 export const api = axios.create({ baseURL: "/api/v1", timeout: 12000 });
 let pair: Pair | null = null;
 let generation = 0;

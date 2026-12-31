@@ -24,6 +24,7 @@ import { ArrowRight, Compass, Database, Code2, Boxes } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { api, paths, session, type User } from "./api/client";
 import Art from "./components/Art";
+const Recovery = lazy(() => import("./Recovery"));
 const Auth = lazy(() => import("./Auth"));
 import AppShell from "./components/ui/AppShell";
 function Landing() {
@@ -285,6 +286,14 @@ export default function App() {
             <>
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Auth key="login" />} />
+              <Route
+                path="/forgot-password"
+                element={<Recovery key="request" />}
+              />
+              <Route
+                path="/reset-password"
+                element={<Recovery key="reset" reset />}
+              />
               <Route
                 path="/register"
                 element={<Auth key="register" signup />}

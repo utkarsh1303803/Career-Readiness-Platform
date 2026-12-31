@@ -61,6 +61,7 @@ public class AuthServiceImpl implements AuthService {
             var jwt = tokens.verify(request.refreshToken(), "refresh");
             if (sessions.consume(hash(request.refreshToken())) != 1) throw denied();
             var account = active(Long.parseLong(jwt.getSubject()));
+            checkVersion(account,jwt.getClaim("sv"));
             if (!account.role.name().equals(jwt.getClaimAsString("role"))) throw denied();
             return issue(account);
         } catch (JwtException invalid) {
@@ -89,6 +90,17 @@ public class AuthServiceImpl implements AuthService {
     }
 
     private ResponseStatusException denied() { return new ResponseStatusException(UNAUTHORIZED); }
+
+    private void checkVersion(Account user,Number version) {
+        if(user.sessionVersion!=(version==null?0:version.longValue()))throw denied();
+    }
+
+    @Transactional(readOnly=true)
+    public UserResponse sessionUser(long id,Number version){
+        var user=active(id);
+        checkVersion(user,version);
+        return describe(user);
+    }
 
     private Account active(long id) {
         return accounts.findById(id).filter(a -> a.active).orElseThrow(this::denied);
