@@ -1,0 +1,40 @@
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT:5433}/career
+    username: career
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+matching:
+  weight:
+    required: 3
+    preferred: 1
+  evidence:
+    assessed: 1.0
+    demonstrated: 0.7
+    self-declared: 0.4
+  bands:
+    strong: 75
+    moderate: 50
+ai:
+  enabled: false
+  groq:
+    key: ${GROQ_API_KEY:}
+    model: ${GROQ_MODEL:openai/gpt-oss-20b}
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    org.hibernate.engine.jdbc.spi.SqlExceptionHelper: OFF
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:true}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:true}

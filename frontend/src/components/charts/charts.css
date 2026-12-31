@@ -1,0 +1,94 @@
+:root {
+  --viz-good: #047569;
+  --viz-mid: #ae6300;
+  --viz-low: #cf374d;
+}
+:root.dark {
+  --viz-good: #42dfb8;
+  --viz-mid: #ffc66a;
+  --viz-low: #ff8392;
+}
+.vx-ring,
+.vx-radar {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.vx-ring {
+  flex: none;
+}
+.vx-arc {
+  animation: vx-ring 0.3s ease-out;
+  transition: stroke-dashoffset 0.25s;
+}
+.vx-bar {
+  animation: vx-width 0.28s ease-out;
+  transform-origin: left;
+}
+.vx-radar {
+  width: min(100%, 360px);
+  margin: auto;
+}
+.vx-spark {
+  width: 110px;
+  max-width: 50%;
+  color: var(--blue);
+}
+.vx-key,
+.vx-skill > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--sub);
+  font-size: 15px;
+  margin: 10px 0;
+}
+.vx-key b,
+.vx-skill b {
+  color: var(--ink);
+}
+.vx-key i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+.vx-funnel > div + div {
+  margin-top: 18px;
+}
+.vx-stack {
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+.vx-heat {
+  overflow: auto;
+}
+.vx-heat table {
+  width: 100%;
+  font-size: 15px;
+  border-collapse: separate;
+  border-spacing: 4px;
+  text-align: left;
+}
+.vx-heat th {
+  color: var(--sub);
+  font-weight: 550;
+}
+.vx-heat td {
+  min-width: 54px;
+}
+@keyframes vx-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes vx-width {
+  from {
+    transform: scaleX(0);
+  }
+}

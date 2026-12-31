@@ -1,0 +1,228 @@
+@import "tailwindcss";
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter Variable", sans-serif;
+}
+header {
+  border-bottom: 1px solid var(--line);
+  background: var(--panel);
+}
+nav,
+main {
+  width: 100%;
+  margin: auto;
+}
+nav,
+.brand,
+button,
+.primary,
+article {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  height: 80px;
+  gap: 26px;
+}
+a,
+button {
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.55;
+}
+.brand,
+h1,
+h2,
+h3 {
+  font-family: "Plus Jakarta Sans Variable", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.brand {
+  margin-right: auto;
+  color: var(--ink);
+  font-size: 24px;
+  gap: 8px;
+}
+.brand svg {
+  background: #2563eb;
+  color: white;
+  border-radius: 12px;
+  padding: 6px;
+  width: 38px;
+  height: 38px;
+}
+nav button {
+  color: var(--ink);
+}
+.outlineBtn {
+  padding: 9px 19px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 6%;
+  padding: clamp(40px, 6vw, 82px) 0;
+}
+.art {
+  width: 100%;
+  border-radius: 28px;
+  box-shadow: 0 20px 45px -28px #18397988;
+}
+h1 {
+  font-size: clamp(40px, 5.3vw, 74px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+h1 span,
+small {
+  color: var(--blue);
+}
+small {
+  font-weight: 750;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+p {
+  color: var(--sub);
+  line-height: 1.65;
+}
+.intro {
+  font-size: 19px;
+  max-width: 445px;
+  margin: 24px 0 33px;
+}
+.primary {
+  background: #225be1;
+  color: white;
+  padding: 15px 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px #2563eb26;
+  gap: 18px;
+  width: fit-content;
+}
+.primary:hover {
+  background: #1745bd;
+}
+article {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  gap: 18px;
+}
+article svg {
+  width: 50px;
+  height: 50px;
+  padding: 12px;
+  border-radius: 14px;
+  color: #245bd5;
+  background: #e4efff;
+}
+article:nth-child(3n + 2) svg {
+  background: #d3f6ef;
+  color: #08786e;
+}
+article:nth-child(3n) svg {
+  background: #ede9ff;
+  color: #6545cf;
+}
+h3 {
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+main {
+  padding-bottom: 45px;
+}
+form {
+  width: min(100%, 430px);
+  margin: auto;
+}
+form h1,
+.banner h1 {
+  font-size: clamp(32px, 4vw, 44px);
+  overflow-wrap: anywhere;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: 650;
+  margin-top: 16px;
+}
+input {
+  display: block;
+  background: var(--panel);
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 400;
+}
+label input {
+  width: 100%;
+  margin: 7px 0;
+  padding-right: 48px;
+}
+form .primary {
+  width: 100%;
+  margin: 22px 0;
+}
+em {
+  color: #da414b;
+  font-size: 14px;
+  font-style: normal;
+}
+.banner {
+  background: linear-gradient(115deg, #0b2142, #214ea2);
+  color: white;
+  padding: 40px;
+  border-radius: 18px;
+  margin: 36px 0;
+  overflow-wrap: anywhere;
+}
+.banner small {
+  color: #b5e6ff;
+}
+h2 {
+  font-size: 26px;
+}
+.dash form {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .split {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+  .split:has(form) .art {
+    display: none;
+  }
+  nav {
+    gap: 14px;
+    height: 70px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .outlineBtn {
+    padding: 8px 12px;
+  }
+  .banner {
+    padding: 24px;
+  }
+  h1 {
+    font-size: 11vw;
+  }
+  .intro {
+    font-size: 17px;
+  }
+}

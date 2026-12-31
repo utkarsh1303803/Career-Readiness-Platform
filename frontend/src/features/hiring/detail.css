@@ -1,0 +1,193 @@
+.jdLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(278px, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+  align-items: start;
+}
+.jdMain,
+.jdAside {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+.jdAside {
+  position: sticky;
+  top: 96px;
+  max-height: calc(100dvh - 114px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.hire .jdBlock,
+.jdSummary {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel);
+  margin: 0;
+  min-width: 0;
+}
+.jdSummary {
+  background: linear-gradient(145deg, var(--tint), var(--panel) 55%);
+}
+.hire .jdLayout h3,
+.jdSummary h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+.jdBlock li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.6;
+  margin: 10px 0;
+}
+.jdBlock li svg {
+  color: var(--viz-good);
+  margin-top: 4px;
+  flex: none;
+}
+.jdBlock > p {
+  white-space: pre-line;
+}
+.jdScore,
+.closingDate,
+.jdSave,
+.relatedJob,
+.jdBottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.jdScore {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.jdScore > div {
+  flex: 1 1 96px;
+}
+.jdScore p {
+  font-size: 15px;
+}
+.closingDate {
+  font-size: 15px;
+  color: var(--sub);
+  gap: 8px;
+}
+.closingDate[data-urgent="true"] {
+  color: var(--viz-low);
+}
+.jdSave,
+.relatedJob {
+  width: 100%;
+  margin-top: 12px;
+  justify-content: center;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+.relatedJob {
+  text-align: left;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.relatedJob p {
+  font-weight: 450;
+  font-size: 14px;
+}
+.jdSummary .applyBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px;
+  align-items: center;
+  background: var(--paper);
+}
+.jdSummary .applyBox .primary {
+  width: 100%;
+  justify-content: center;
+}
+.jdSummary .applyBox label {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.jdSummary .applyBox :is(label, select) {
+  width: 100%;
+  max-width: 100%;
+}
+.jdSummary summary {
+  color: var(--blue);
+  font-weight: 650;
+  cursor: pointer;
+}
+.jdSummary details {
+  padding-block: 12px;
+}
+.jdLayout .skillRow {
+  font-size: 15px;
+}
+.hire .jdBlock .primary {
+  margin-top: 14px;
+}
+.jdBlock .primary svg {
+  color: white;
+}
+.opening.expanded {
+  order: -1;
+}
+.opening.expanded .jobStatus,
+.opening.expanded .jobFacts {
+  display: none;
+}
+.hire .opening.expanded h2 {
+  font-size: clamp(24px, 2vw, 34px);
+}
+.hire .opening.expanded .jobActions {
+  padding-top: 12px;
+}
+.jdBottom {
+  position: fixed;
+  bottom: calc(69px + env(safe-area-inset-bottom));
+  inset-inline: 0;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  background: var(--panel);
+  padding: 10px 16px;
+  z-index: 16;
+  box-shadow: 0 -6px 24px #08163510;
+}
+.hire .jdBottom .primary {
+  padding: 10px 14px;
+}
+@container workspace (max-width:860px) {
+  .jdLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jdAside {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+  .jdMain .jdBlock {
+    padding: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .hire:has(.jdBottom) {
+    padding-bottom: 90px;
+  }
+  .hire .opening.expanded {
+    padding: 14px;
+  }
+  .hire .jdLayout .kit-dialog.bottom {
+    padding: 16px;
+    overflow-wrap: anywhere;
+  }
+  .jdSummary {
+    padding: 14px;
+  }
+  .jdBottom b {
+    font-size: 14px;
+  }
+}

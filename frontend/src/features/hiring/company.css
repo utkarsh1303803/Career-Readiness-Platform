@@ -1,0 +1,63 @@
+.hire .companyLayout {
+  width: 100%;
+  gap: clamp(16px, 2vw, 32px);
+  overflow-wrap: anywhere;
+}
+.hire .companyLayout > .sheet {
+  min-width: 0;
+  margin: 0;
+}
+.hire .companyLayout aside {
+  top: 96px;
+  max-height: calc(100dvh - 120px);
+  overflow: auto;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, #14b8a6 10%, var(--panel)),
+    var(--panel) 45%
+  );
+  border-top: 4px solid #14b8a6;
+}
+.companyPreview section {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+.companyPreview section a {
+  display: block;
+  padding: 8px 0;
+}
+.companyPreview img {
+  border-radius: 14px;
+  max-height: 90px;
+  object-fit: contain;
+  margin: 14px 0;
+}
+.companyLayout .brandDrop {
+  border: 2px dashed var(--line);
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--paper);
+}
+.companyLayout .brandDrop:hover {
+  border-color: #0d9488;
+}
+.companyLayout fieldset {
+  min-width: 0;
+}
+.companyLayout input {
+  max-width: 100%;
+}
+.companyLayout progress {
+  width: 100%;
+  accent-color: #0d9488;
+}
+@container workspace (max-width:880px) {
+  .hire .companyLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hire .companyLayout aside {
+    position: static;
+    max-height: none;
+  }
+}

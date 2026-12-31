@@ -1,0 +1,72 @@
+.kit-dialog:has(.importFlow) {
+  width: min(720px, 95vw);
+  max-width: none;
+  max-height: 92dvh;
+  overflow: auto;
+  --action: var(--blue);
+}
+.importFlow {
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.importFlow fieldset {
+  border: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+.importFlow h3 {
+  margin: 18px 0 8px;
+}
+.importFlow label {
+  display: grid;
+  gap: 6px;
+  margin: 6px 0;
+}
+.importFlow .importCheck,
+.importItem,
+.importButtons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.importItem,
+.importBlock {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.importItem,
+.importButtons {
+  justify-content: space-between;
+}
+.importFlow input:not([type="checkbox"]),
+.importFlow textarea,
+.importFlow select,
+.importButtons button:not(.primary) {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 9px;
+  padding: 10px;
+  max-width: 100%;
+  min-width: 0;
+}
+.importFlow input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.importItem input:not([type="checkbox"]) {
+  width: min(350px, 100%);
+}
+.importButtons {
+  margin-top: 18px;
+}
+.importFlow textarea {
+  min-height: 84px;
+}
+.importFlow :disabled {
+  opacity: 0.68;
+}

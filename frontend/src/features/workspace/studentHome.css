@@ -1,0 +1,269 @@
+.studentHome {
+  --space: clamp(16px, 1.25vw, 24px);
+  min-width: 0;
+}
+.studentHero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  background:
+    radial-gradient(ellipse at 82% 110%, #08bca47d, transparent 49%),
+    radial-gradient(ellipse at 66% -20%, #4289fa99, transparent 55%),
+    linear-gradient(112deg, #0b1c3b, #183780 68%, #1553ac);
+  padding: clamp(24px, 3vw, 46px);
+  border: 1px solid #80b1fc44;
+  border-radius: 24px;
+  color: white;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.studentHero:before {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(90deg, #fff1 1px, transparent 1px),
+    linear-gradient(#fff1 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: linear-gradient(90deg, transparent, #000);
+}
+.studentHero small,
+.studentHome .gradient small {
+  color: #a4f3f0;
+}
+.studentHero p {
+  color: #dae7ff;
+}
+.studentHero h1 {
+  font-size: clamp(29px, 3vw, 46px);
+  margin: 10px 0;
+  line-height: 1.2;
+}
+.homeActions,
+.homeTabs,
+.readiness,
+.homeTask,
+.homeMore,
+.homeJob,
+.homeDots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.homeActions {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.homeActions a,
+.homeTabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 11px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.homeActions a {
+  border: 1px solid #ffffff52;
+  color: white;
+  background: #ffffff10;
+}
+.homeActions a:first-child {
+  background: white;
+  color: #1849b4;
+}
+.heroRing {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  flex: none;
+  --ink: white;
+  --line: #ffffff35;
+  --sub: #e2edff;
+  --viz-low: #ff99a5;
+  --viz-good: #5ff4cb;
+  --viz-mid: #ffdc87;
+  font-size: 15px;
+}
+.homeTabs {
+  margin: 14px -5px;
+  overflow: auto;
+  padding: 5px;
+  scrollbar-width: thin;
+  gap: 8px;
+}
+.homeTabs a {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 24px;
+  padding: 10px 14px;
+}
+.homeTabs svg,
+.homeTask svg {
+  color: var(--blue);
+}
+.homeTabs a:hover,
+.homeTabs a:focus-visible {
+  background: var(--tint);
+  border-color: var(--blue);
+}
+.homeStats,
+.homeGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space);
+  margin-bottom: var(--space);
+}
+.homeStats > .kit-card {
+  grid-column: span 3;
+}
+.homeGrid > .kit-card {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.homeGrid .gradient {
+  padding: 24px;
+}
+.homeGrid .gradient a {
+  color: white;
+}
+.homeGrid .homeMore {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 15px;
+}
+.readiness {
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  margin: 8px 0 16px;
+}
+.readiness p {
+  flex: 1 1 115px;
+}
+.readiness b {
+  color: var(--ink);
+  font-size: 19px;
+}
+.homeGrid .homeTask,
+.homeJob {
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  margin: 0;
+  padding: 12px 0;
+}
+.homeTask span:last-child,
+.homeDots {
+  margin-left: auto;
+  color: var(--sub);
+  font-weight: 500;
+}
+.homeJob {
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 15px;
+}
+.homeJob > div:last-child {
+  text-align: center;
+  flex: none;
+  text-transform: capitalize;
+}
+.homeJob span {
+  color: var(--blue);
+  font-size: 14px;
+}
+.homeJob p {
+  margin: 4px 0;
+  font-weight: 450;
+}
+.homeJob:hover {
+  background: var(--tint);
+}
+label.homeTask input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--blue);
+  margin: 0;
+  padding: 0;
+}
+.homeDots {
+  gap: 4px;
+}
+.homeDots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.homeDots i.on {
+  background: var(--blue);
+}
+.homePipeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.homePipeline div {
+  background: var(--paper);
+  flex: 1;
+  border-radius: 12px;
+  padding: 12px 6px;
+  text-align: center;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+.homePipeline b {
+  display: block;
+  font-size: 23px;
+  color: var(--blue);
+}
+.homePipeline div:nth-child(2) b {
+  color: var(--viz-good);
+}
+.homePipeline div:last-child b {
+  color: var(--viz-low);
+}
+.studentHome .kit-stat > div > span {
+  flex: none;
+}
+.studentHome .kit-stat > div:first-child {
+  flex-wrap: nowrap;
+}
+@container workspace (max-width:1000px) {
+  .homeGrid > .kit-card,
+  .homeStats > .kit-card {
+    grid-column: span 6;
+  }
+  .homeGrid > .kit-card:last-child {
+    grid-column: 1/-1;
+  }
+}
+@container workspace (max-width:630px) {
+  .homeGrid > .kit-card,
+  .homeStats > .kit-card {
+    grid-column: 1/-1;
+  }
+  .studentHero {
+    flex-direction: column;
+    align-items: start;
+    padding: 22px;
+    gap: 14px;
+  }
+  .heroRing {
+    display: flex;
+  }
+  .heroRing svg {
+    width: 84px;
+  }
+  .homeActions a {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+}

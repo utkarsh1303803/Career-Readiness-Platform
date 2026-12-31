@@ -1,0 +1,101 @@
+.quizzes {
+  max-width: 1060px;
+  padding-top: 24px;
+  overflow-wrap: anywhere;
+}
+.quizzes h1 {
+  font-size: clamp(34px, 5vw, 52px);
+}
+.quizzes h3 {
+  margin: 12px 0;
+}
+.sheet {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 32px);
+}
+.sheet svg {
+  color: var(--blue);
+}
+.sheet .primary {
+  margin-inline: auto;
+}
+.player,
+.quizzes .bank {
+  max-width: 780px;
+  width: 100%;
+  margin: auto;
+}
+.player progress {
+  width: 100%;
+  accent-color: var(--blue);
+}
+.choice,
+.num,
+.bank select {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 12px;
+}
+.num {
+  min-width: 40px;
+  justify-content: center;
+}
+.num[data-done="true"] {
+  background: #d0f5e8;
+  color: #086352;
+}
+.num[aria-current="true"] {
+  outline: 2px solid var(--blue);
+}
+.choice,
+.bank select {
+  text-align: left;
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+.choice:hover {
+  border-color: var(--blue);
+}
+.choice[aria-pressed="true"] {
+  background: #225be1;
+  color: white;
+}
+.player .primary {
+  margin: 0 0 0 auto;
+}
+.celebrate {
+  color: var(--blue);
+  font-weight: 800;
+  font-size: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .celebrate:before,
+  .celebrate:after {
+    content: " ";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #f59e0b;
+    box-shadow:
+      15px -15px #2563eb,
+      -15px 13px #0f766e,
+      20px 17px #4f46e5,
+      -20px -16px #e5484d;
+    margin: 0 40px;
+    animation: burst 1s ease-out both;
+  }
+  @keyframes burst {
+    from {
+      transform: scale(0.2) rotate(0);
+    }
+    to {
+      transform: scale(1.6) rotate(200deg);
+      opacity: 0;
+    }
+  }
+}

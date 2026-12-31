@@ -1,0 +1,11 @@
+ALTER TABLE student_skill ADD COLUMN declared_level integer CHECK(declared_level BETWEEN 1 AND 5);
+UPDATE student_skill SET declared_level=level WHERE evidence_type='SELF_DECLARED';
+CREATE INDEX student_skill_catalog ON student_skill(skill_id);
+CREATE INDEX internship_skill_catalog ON internship_skill(skill_id);
+CREATE INDEX role_skill_catalog ON role_skill(skill_id);
+CREATE INDEX assessment_skill ON assessment(skill_id);
+CREATE INDEX attempt_catalog ON attempt(skill_id);
+CREATE INDEX attempt_quiz ON attempt(assessment_id);
+CREATE INDEX plan_role ON recommendation(role_id);
+CREATE INDEX plan_resource ON recommendation(resource_id);
+CREATE INDEX open_deadlines ON attempt(deadline) WHERE submitted_at IS NULL;

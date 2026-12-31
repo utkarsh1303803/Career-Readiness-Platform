@@ -1,0 +1,35 @@
+.workflow {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+  color: var(--sub);
+  font-size: 14px;
+}
+.workflow li {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  padding: 10px 12px;
+  border-radius: 12px;
+  animation: enter 0.24s ease-out both;
+}
+.registrationRole {
+  display: block;
+  width: 100%;
+  background: var(--panel);
+  color: var(--ink);
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

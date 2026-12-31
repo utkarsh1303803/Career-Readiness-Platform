@@ -1,0 +1,66 @@
+.evidenceTotal {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--ink);
+}
+.evidenceTotal strong {
+  background: color-mix(in srgb, var(--blue) 12%, transparent);
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+.evidenceReview {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin: 16px 0;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.factorLine {
+  display: grid;
+  grid-template-columns: minmax(115px, 1fr) minmax(50px, 2fr) auto;
+  gap: 6px 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.factorLine progress {
+  width: 100%;
+  accent-color: var(--blue);
+  height: 12px;
+}
+.factorLine small {
+  grid-column: 1/-1;
+}
+@media (max-width: 480px) {
+  .factorLine {
+    grid-template-columns: 1fr auto;
+  }
+  .factorLine progress {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+}
+.projectEvaluation h3 span {
+  color: var(--blue);
+}
+.projectFinding {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  background: var(--paper);
+}
+.projectFinding p {
+  margin: 6px 0;
+}
+.projectFinding blockquote {
+  margin: 12px 0;
+  padding-left: 12px;
+  border-left: 3px solid var(--blue);
+}
+.projectEvaluation summary {
+  cursor: pointer;
+  font-weight: 600;
+}

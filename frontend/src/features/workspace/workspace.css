@@ -1,0 +1,121 @@
+.workspace {
+  padding: 32px 0 90px;
+}
+.workspace > a,
+.workspace .row,
+.drawer .row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.workspace .row,
+.drawer .row {
+  justify-content: space-between;
+  margin: 16px 0;
+}
+.workspace h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 10px 0;
+}
+.workspace .sheet {
+  margin: 12px 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace h3 {
+  font-size: 16px;
+  text-transform: capitalize;
+  margin-top: 14px;
+}
+.workspace form,
+.drawer form {
+  margin: 0;
+  width: 100%;
+  max-width: 680px;
+}
+.workspace label,
+.workspace input,
+.workspace select,
+.drawer label {
+  max-width: 100%;
+}
+.workspace select,
+.drawer select,
+.drawer textarea {
+  display: block;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  font-weight: 450;
+  max-width: 100%;
+  margin-top: 6px;
+}
+.drawer select,
+.drawer textarea {
+  width: 100%;
+}
+.workspace .scroll {
+  overflow: auto;
+}
+.workspace table {
+  width: 100%;
+  text-align: left;
+}
+.workspace :is(td, th) {
+  padding: 14px;
+  min-width: 100px;
+  border-bottom: 1px solid var(--line);
+}
+.workspace :is(td, th):first-child {
+  min-width: 52px;
+}
+.workspace .meter {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.workspace progress {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+.workspace .meter b {
+  white-space: nowrap;
+}
+.drawer {
+  margin: 0 0 0 auto;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(100%, 490px);
+  padding: 32px;
+  background: var(--panel);
+  color: var(--ink);
+}
+.drawer::backdrop {
+  background: #08183880;
+}
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .workspace .sheet {
+    padding: 14px;
+  }
+  .workspace .hireTabs {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .workspace .row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

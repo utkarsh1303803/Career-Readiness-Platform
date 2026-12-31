@@ -1,0 +1,305 @@
+.companyDash {
+  margin: 32px 0;
+  overflow-wrap: anywhere;
+}
+.companyDash h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.2;
+  margin: 6px 0;
+}
+.companyDash h2 {
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+.companyDash h3 {
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.companyDash p {
+  font-size: 14px;
+  font-weight: 450;
+  margin: 4px 0;
+}
+.companyDash .sheet {
+  min-width: 0;
+  padding: clamp(16px, 2vw, 24px);
+  box-shadow: 0 5px 20px #172c5906;
+}
+.dashLine,
+.dashLinks,
+.dashTools,
+.reviewLink,
+.companyDash .primary,
+.dashItem p {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.dashLine {
+  justify-content: space-between;
+  font-size: 14px;
+}
+.dashLine > * {
+  min-width: 0;
+}
+.dashLinks {
+  gap: 18px;
+}
+.dashLinks .primary {
+  padding: 12px 17px;
+}
+.dashMetrics,
+.dashSplit,
+.dashSide {
+  display: grid;
+  gap: 16px;
+  align-items: start;
+}
+.dashMetrics {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 24px 0 10px;
+  align-items: stretch;
+}
+.dashMetrics .sheet {
+  background: linear-gradient(
+    130deg,
+    var(--panel),
+    color-mix(in srgb, var(--blue) 5%, var(--panel))
+  );
+}
+.dashMetrics b {
+  display: block;
+  font-size: 32px;
+  line-height: 1.2;
+}
+.dashMetrics svg {
+  float: right;
+}
+.dashSplit {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  margin-top: 18px;
+}
+.dashItem {
+  display: block;
+  border-top: 1px solid var(--line);
+  padding: 16px 0 2px;
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--ink);
+}
+a.dashItem:hover b {
+  color: var(--blue);
+}
+.dashItem p {
+  margin: 6px 0 10px;
+  font-size: 13px;
+  gap: 6px;
+}
+.dashItem span,
+.reviewLink {
+  border-radius: 9px;
+  padding: 5px 9px;
+  background: var(--paper);
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 650;
+  color: var(--sub);
+}
+.dashItem [data-state="Open"],
+.dashItem [data-state="SHORTLISTED"] {
+  background: #d6faeb;
+  color: #096546;
+}
+.dashItem .reviewLink,
+.dashItem [data-state="APPLIED"] {
+  background: color-mix(in srgb, var(--blue) 10%, var(--panel));
+  color: var(--blue);
+}
+.dashTools {
+  margin: 16px 0;
+}
+.dashTools input,
+.dashTools select {
+  padding: 10px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  max-width: 100%;
+  min-width: 0;
+}
+.dashTools input {
+  flex: 1 1 160px;
+}
+@media (max-width: 800px) {
+  .dashSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dashLinks {
+    gap: 12px;
+  }
+  .dashMetrics svg {
+    width: 17px;
+  }
+  .dashMetrics b {
+    font-size: 27px;
+  }
+}
+
+.companyDash .talentHero {
+  padding: clamp(20px, 3vw, 40px);
+  border-radius: 22px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 90% 10%, #0e96888c, transparent 55%),
+    linear-gradient(110deg, #0d203e, #124562);
+  gap: 22px;
+}
+.talentHero :is(h1, p, small, .dashLinks a, .dashLinks button) {
+  color: white;
+}
+.talentHero .dashLinks {
+  gap: 9px;
+}
+.talentHero .dashLinks > * {
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #ffffff12;
+  border: 1px solid #ffffff44;
+}
+.talentHero .dashLinks .primary {
+  background: #99f6e4;
+  color: #073c43;
+}
+.talentHero .dashLinks > *:hover {
+  box-shadow: 0 0 0 2px #ffffff80;
+}
+.talentTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0;
+}
+.talentTags span,
+.talentFace {
+  background: color-mix(in srgb, #14b8a6 12%, var(--panel));
+  padding: 6px 12px;
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.talentFace {
+  display: inline-grid;
+  place-items: center;
+  font-style: normal;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+}
+.talentGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.talentGrid .sheet {
+  margin: 0;
+}
+.talentGrid h2 {
+  margin-bottom: 16px;
+}
+.talentJobs {
+  max-height: 480px;
+  overflow: auto;
+}
+.talentJobs .dashTools {
+  position: sticky;
+  top: -1px;
+  background: var(--panel);
+  padding: 8px 0;
+  z-index: 1;
+}
+.talentJobs .dashItem {
+  border: 1px solid var(--line);
+  padding: 14px;
+  border-radius: 14px;
+  margin: 10px 0;
+}
+.talentJobs progress,
+.companyPreview progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #0d9488;
+  margin-bottom: 10px;
+}
+.talentGrid a.dashItem {
+  border-left: 2px solid #14b8a6;
+  padding-left: 12px;
+}
+.talentGrid .urgent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.talentRecent {
+  grid-column: span 2;
+}
+.companyDash .talentRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  padding: 14px 4px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink);
+  white-space: normal;
+}
+.companyDash .talentRow:hover {
+  background: var(--paper);
+}
+.talentRow > b {
+  color: var(--blue);
+}
+.talentReview {
+  overflow-wrap: anywhere;
+}
+@container workspace (max-width:1100px) {
+  .talentGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .talentJobs {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-height: 670px;
+  }
+  .talentRecent {
+    grid-column: 1/-1;
+  }
+  .talentGrid > .sheet:last-child {
+    grid-column: 1/-1;
+  }
+}
+@container workspace (max-width:740px) {
+  .talentGrid {
+    display: flex;
+    flex-direction: column;
+  }
+  .companyDash .talentRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .talentRow > b {
+    grid-column: 1/-1;
+  }
+  .talentHero .dashLinks {
+    font-size: 13px;
+  }
+}
